@@ -50,13 +50,22 @@ There are several tools online you can use, I'd recommend [Draw.io](https://www.
 #### Prompt 2
 We want to create employee shifts, splitting up the day into morning and evening. Add this to the ERD.
 
+![Bookstore Logical Model](./images/Bookstore_Logical_Model.png)
+
 #### Prompt 3
 The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? 
 
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+Type 1 = overwrite all history. Type 2 = new row, history kept.
+
+Type 1 overwrites the existing address when it changes.
+There is only one row per customer showing the current address.
+
+Type 2 adds a new row each time the address changes. 
+Address history could be retained using a start_date and end_date column, or an is_current flag 
+(to track which address is the current address).
 ```
 
 ***
@@ -191,5 +200,32 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 
 ```
-Your thoughts...
+Boykis's article contends that machine learning systems are not autonomous, as they rely on human labour at every stage. This labour is often hidden, poorly compensated, and mentally taxing.
+
+This story raises a few key ethical issues.
+
+The first factor is labour. Data labellers and content moderators perform the essential work that makes AI function. They often encounter disturbing content, receive minimal support, and are paid very little. While the technology appears sleek and automated, it relies heavily on human labour that remains unseen.
+
+The second issue is bias. Since training data is labelled by people, it mirrors their judgments and blind spots. If labellers work quickly or lack diversity, these limitations become ingrained in the model. As a result, the model replicates this bias at scale, often appearing objective.
+
+The third factor is scale. As large language models gain wider adoption, the need for labelling and moderation grows. This requires more workers, frequently in lower-income brackets or countries with limited legal protections. The issue grows, yet the workers involved remain largely invisible.
+
+The fourth aspect is content moderation. Automated systems struggle to accurately identify harmful content, so human moderators are needed to fill that gap. However, this work can cause psychological harm, raising ethical concerns about creating systems that depend on people absorbing such harm to operate.
+
+Thus, AI ethics concerns who performs the work, the conditions under which they work, and who bears the costs.
+
+People who label training data and moderate content rarely benefit financially from the systems they help create. They often work under poor conditions, are exposed to harmful content, and are paid much less than the value of their work. Meanwhile, the corporations that deploy these systems profit, while the workers remain unseen.
+
+This is significant because the costs are tangible. Content moderators suffer psychological harm from repeatedly viewing disturbing material. Data labellers work quickly and under pressure, which can introduce bias into the machine learning models they help develop. These biased systems then operate at scale, replicating their biases across millions of interactions, often appearing objective.
+
+As AI systems are used more, these issues worsen. More data must be labelled, and more content must be moderated. The demand for this work grows while recognition for the workers diminishes. Much of this labour is outsourced to lower-income countries with weaker legal protections, exacerbating inequality.
+
+Solving these problems requires questioning who benefits from these systems, who is harmed in the process, and whether the costs are fairly shared.
 ```
+
+
+
+
+
+
+
